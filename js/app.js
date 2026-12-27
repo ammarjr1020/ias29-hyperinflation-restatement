@@ -292,7 +292,7 @@
         'That part was spread evenly over the year in the check.</p>';
     }
 
-    var rows = '<tr><td>Start of year</td><td class="n">' + money(m.nmpOpening) + '</td><td class="n">' + money(m.nmpOpening) + '</td><td class="n">' + pct(r.annualInflation) + '</td><td class="n">' + money(m.openingEffect) + '</td></tr>';
+    var rows = '<tr><td>Start of year</td><td class="n"></td><td class="n">' + money(m.nmpOpening) + '</td><td class="n">' + pct(r.annualInflation) + '</td><td class="n">' + money(m.openingEffect) + '</td></tr>';
     m.monthlyPosition.forEach(function (p) {
       rows += '<tr><td>' + monthLabel(p.month) + '</td><td class="n">' + money(p.flow) + '</td><td class="n">' + money(p.position) + '</td><td class="n">' + pct(p.inflationToEnd) + '</td><td class="n">' + money(p.effect) + '</td></tr>';
     });
@@ -303,7 +303,7 @@
     $('tab-nmp').innerHTML =
       '<h3>Gain or loss on the net monetary position</h3>' +
       '<p>Money loses value as prices rise. A company holding more cash and receivables than it owes loses purchasing power, and one that owes more than it holds gains. ' +
-      'At the start of the year this company had ' + side + ' (' + money(m.nmpOpening) + '), so the result is a <strong>' + gainLoss(g) + ' of ' + money(Math.abs(g)) + '</strong> ' + cur + '.</p>' +
+      'At the start of the year this company had ' + side + ' (a net ' + (m.nmpOpening >= 0 ? 'asset' : 'liability') + ' of ' + money(Math.abs(m.nmpOpening)) + '), so the result is a <strong>' + gainLoss(g) + ' of ' + money(Math.abs(g)) + '</strong> ' + cur + '.</p>' +
       '<div class="two-col"><div>' +
       '<h3>How it ties into retained earnings</h3>' + roll + check +
       '</div><div>' +
