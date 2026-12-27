@@ -6,6 +6,8 @@ It is a single web page that runs in your browser. There is nothing to install, 
 
 **Try it online:** [ammarjr1020.github.io/ias29-hyperinflation-restatement](https://ammarjr1020.github.io/ias29-hyperinflation-restatement/), then press **Try it with sample data**.
 
+![IAS 29 Hyperinflation Restatement Tool showing the sample data](docs/screenshot.png)
+
 ## Why this exists
 
 When prices rise very fast, historical-cost accounts stop meaning much: a building bought three years ago sits on the balance sheet at a fraction of what that money is worth today, and this year's sales in January and December are added together as if a pound in January bought the same as a pound in December. IAS 29 *Financial Reporting in Hyperinflationary Economies* fixes this by restating everything into the money of the reporting date, using a general price index.
