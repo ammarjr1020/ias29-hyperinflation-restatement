@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IAS 29 Hyperinflation Restatement Tool</title>
+  <meta name="description" content="Restate a balance sheet and income statement for hyperinflation under IAS 29, in your browser.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="eyebrow">IAS 29 · Financial Reporting in Hyperinflationary Economies</p>
+      <h1>Hyperinflation Restatement Tool</h1>
+      <p>Restate a balance sheet and income statement into the money of the reporting date, work out the gain or loss on the
+        net monetary position, and download it all as an Excel file. Everything runs in your browser: your files are not uploaded anywhere.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="step-load">
+      <h2><span class="num">1</span> Load your figures</h2>
+      <p>One Excel workbook with three sheets: <strong>Price index</strong>, <strong>Balance sheet</strong> and <strong>Income statement</strong>.
+        You can also pick three CSV files at once.</p>
+      <div class="load-row">
+        <input type="file" id="file" accept=".xlsx,.csv,.txt" multiple>
+        <label for="file" class="btn">Choose file</label>
+        <button type="button" class="btn ghost" id="try-sample">Try it with sample data</button>
+        <span class="fname" id="fname">No file chosen</span>
+      </div>
+      <p class="small muted">Get the layout: <a href="samples/ias29-blank-template.xlsx" download>blank template</a> ·
+        <a href="samples/ias29-sample.xlsx" download>sample workbook</a></p>
+      <div id="drop-hint" class="drop-hint">or drop the file anywhere on this page</div>
+      <p class="msg" id="load-msg" role="alert"></p>
+    </section>
+
+    <section class="card" id="step-settings" hidden>
+      <h2><span class="num">2</span> Check the settings</h2>
+      <div class="settings">
+        <label>Company name <input type="text" id="set-company"></label>
+        <label>Currency and unit <input type="text" id="set-currency"></label>
+        <label>Year-end (reporting date) <select id="set-report"></select></label>
+        <label>Start of the year <select id="set-opening"></select></label>
+      </div>
+      <p class="sample-note" id="sample-note" hidden>Sample data: the company, its figures and the price index are made up for illustration. The index is not real CPI data for any country.</p>
+    </section>
+
+    <div id="issues"></div>
+
+    <section id="results" hidden>
+      <div class="kpis" id="kpis"></div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab active" data-tab="bs">Balance sheet</button>
+        <button type="button" role="tab" class="tab" data-tab="is">Income statement</button>
+        <button type="button" role="tab" class="tab" data-tab="nmp">Monetary gain or loss</button>
+        <button type="button" role="tab" class="tab" data-tab="index">Price index</button>
+        <button type="button" role="tab" class="tab" data-tab="how">How it works</button>
+      </nav>
+
+      <div class="card panel" id="tab-bs"></div>
+      <div class="card panel" id="tab-is" hidden></div>
+      <div class="card panel" id="tab-nmp" hidden></div>
+      <div class="card panel" id="tab-index" hidden></div>
+      <div class="card panel" id="tab-how" hidden>
+        <h3>How the restatement works</h3>
+        <p>IAS 29 asks a company whose functional currency is hyperinflationary to present its statements in the
+          <em>measuring unit current at the end of the reporting period</em>: in other words, in year-end money.
+          The tool does this with a general price index and these steps.</p>
+        <ol class="how">
+          <li><strong>Conversion factor.</strong> For any month, factor = index at the year-end ÷ index for that month.</li>
+          <li><strong>Monetary items</strong> (cash, receivables, payables, loans) are already in year-end money, so they are not changed.</li>
+          <li><strong>Non-monetary items</strong> carried at cost (property, equipment, inventory) are multiplied by the factor for the month they were bought.
+            Accumulated depreciation uses the same month as its asset.</li>
+          <li><strong>Items carried at current value</strong> at the year-end (for example fair value or net realisable value at that date) are not changed.</li>
+          <li><strong>Equity</strong> such as share capital is multiplied by the factor for the month it was paid in.
+            Retained earnings is the balancing figure.</li>
+          <li><strong>Income and expenses</strong> are multiplied by the factor for the month they happened. Depreciation follows its asset's purchase month.
+            Cost of sales can be rebuilt as restated opening inventory + restated purchases − restated closing inventory.</li>
+          <li><strong>Comparatives</strong> (the opening balance sheet) are first restated into money at the start of the year, then multiplied by
+            index at year-end ÷ index at the start of the year.</li>
+          <li><strong>Gain or loss on the net monetary position.</strong> Holding more monetary assets than monetary liabilities loses purchasing power, and
+            the reverse gains it. The tool finds it as the amount that makes restated retained earnings agree, then checks it with a separate
+            month-by-month calculation.</li>
+        </ol>
+        <h3>What this tool leaves out</h3>
+        <ul class="how">
+          <li>Deferred tax on the restated amounts (IAS 12) is not calculated.</li>
+          <li>Restated non-monetary items are not tested against their recoverable amount, so check for impairment yourself.</li>
+          <li>Revaluation surpluses are not handled. Enter revalued assets as current value only if they were revalued at the year-end.</li>
+          <li>The statement of cash flows and the notes are not restated.</li>
+          <li>Index-linked loans and deposits should be entered at their contractually adjusted amount as monetary items.</li>
+          <li>Each month's index is used as given. If your index is an end-of-month figure, consider using monthly averages for income and expenses.</li>
+        </ul>
+        <p class="small muted">This is a learning and working aid, not audit or tax advice. Check the results against your own policies and the full text of IAS 29.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn big" id="download">Download Excel file</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Plain HTML and JavaScript · Excel files read and written with ExcelJS (MIT licence)</p>
+  </footer>
+
+  <script src="vendor/exceljs.min.js"></script>
+  <script src="js/ias29.js"></script>
+  <script src="js/sample-data.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
